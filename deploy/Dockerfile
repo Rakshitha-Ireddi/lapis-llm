@@ -13,14 +13,14 @@ COPY shared/ /src/shared/
 RUN npx vite build
 
 # ---------------------------------------------------------------- python wheel
-FROM python:3.12-slim AS wheel
+FROM python:3.15-slim AS wheel
 WORKDIR /src/server
 RUN pip install --no-cache-dir build
 COPY server/ ./
 RUN python -m build --wheel --outdir /dist
 
 # ---------------------------------------------------------------- runtime
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="LapisLLM" \
       org.opencontainers.image.description="Pool spare machines behind one OpenAI-compatible endpoint" \
       org.opencontainers.image.licenses="MIT"
